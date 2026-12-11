@@ -1,0 +1,91 @@
+.mortgage-type {
+  display: grid;
+  gap: var(--space-150);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.mortgage-type__legend {
+  float: left; /* lets the legend sit in the grid like any other child */
+  padding: 0;
+  color: var(--color-slate-700);
+}
+
+.mortgage-type__options {
+  display: grid;
+  gap: var(--space-150);
+}
+
+.mortgage-type__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+  min-height: 3rem;
+  padding: 0 var(--space-200);
+  border: 1px solid var(--color-slate-500);
+  border-radius: var(--radius-sm);
+  color: var(--color-slate-900);
+  font: var(--text-3);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.mortgage-type__option:hover {
+  border-color: var(--color-lime);
+}
+
+.mortgage-type__option:has(:checked) {
+  border-color: var(--color-lime);
+  background-color: var(--color-lime-tint);
+}
+
+/* Custom radio: slate ring (5.45:1), lime ring when checked. The dot is
+   slate-900 instead of the design's lime, which is only 1.40:1 on the tint */
+.mortgage-type__radio {
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem;
+  border: 1.5px solid var(--color-slate-700);
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+}
+
+.mortgage-type__radio::before {
+  content: '';
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: 50%;
+  background-color: var(--color-slate-900);
+  scale: 0;
+  transition: scale 0.15s ease;
+}
+
+.mortgage-type__radio:checked {
+  border-color: var(--color-lime);
+}
+
+.mortgage-type__radio:checked::before {
+  scale: 1;
+}
+
+.mortgage-type__option:has(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.mortgage-type__radio:focus-visible {
+  outline: none;
+}
+
+.mortgage-type__error {
+  color: var(--color-red);
+  font: var(--text-5);
+}

@@ -47,7 +47,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [my solutions on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig/solutions)
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
 - Repository URL: [github.com/Avi-E-Koenig/mortgage-repayment-calculator](https://github.com/Avi-E-Koenig/mortgage-repayment-calculator)
 - Live Site URL: [avi-e-koenig.github.io/mortgage-repayment-calculator](https://avi-e-koenig.github.io/mortgage-repayment-calculator/)
 
@@ -166,6 +166,7 @@ setResult(mortgage ? calculateRepayments(mortgage) : null);
 - Pixel comparison with the Figma frames: completed 1.6% of pixels differ at 1440px, 2.9% at 768px, 5.4% at 375px; empty 1.3% / 2.7% / 4.9%; error state 1.7% (1440px). Most of what's left is text anti-aliasing and the slate dot in the checked radio.
 - axe-core (WCAG 2.2 A/AA): no violations at 375px and 1440px, in the empty, error and completed states.
 - A sweep in Chromium, Firefox and WebKit from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text: no overflow.
+- Lighthouse on the live site: 100 in performance, accessibility, best practices and SEO on mobile (LCP 1.8s, layout shift 0) and desktop.
 - Keyboard only, in all three engines: submit the empty form with Enter, fix and re-submit (term 0, rate 101), pick the type with Space and the arrow keys, calculate, and Clear All, with a visible focus ring at every step.
 
 ### Continued development

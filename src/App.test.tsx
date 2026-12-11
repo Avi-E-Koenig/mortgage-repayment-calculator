@@ -76,3 +76,56 @@ describe('the calculator form', () => {
     expect(screen.queryByText('This field is required')).not.toBeInTheDocument();
   });
 });
+
+async function fillDesignExample(user: ReturnType<typeof userEvent.setup>) {
+  await user.type(screen.getByLabelText('Mortgage Amount'), '300000');
+  await user.type(screen.getByLabelText('Mortgage Term'), '25');
+  await user.type(screen.getByLabelText('Interest Rate'), '5.25');
+  await user.click(screen.getByRole('radio', { name: 'Repayment' }));
+}
+
+describe('the results panel', () => {
+  it('prompts for input until the first valid submit', () => {
+    render(<App />);
+    expect(screen.getByRole('region', { name: 'Results shown here' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('shows and announces the design’s figures', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillDesignExample(user);
+    await user.click(calculate());
+
+    const results = screen.getByRole('region', { name: 'Your results' });
+    expect(results).toHaveTextContent('£1,797.74');
+    expect(results).toHaveTextContent('£539,322.94');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      "Your monthly repayments: £1,797.74. Total you'll repay over the term: £539,322.94.",
+    );
+  });
+
+  it('shows the interest-only figures for that type', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillDesignExample(user);
+    await user.click(screen.getByRole('radio', { name: 'Interest Only' }));
+    await user.click(calculate());
+    expect(screen.getByRole('region', { name: 'Your results' })).toHaveTextContent('£1,312.50');
+  });
+
+  it('drops the old result when a later submit is invalid, and on Clear All', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillDesignExample(user);
+    await user.click(calculate());
+    await user.clear(screen.getByLabelText('Mortgage Term'));
+    await user.click(calculate());
+    expect(screen.getByRole('region', { name: 'Results shown here' })).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText('Mortgage Term'), '25');
+    await user.click(calculate());
+    await user.click(screen.getByRole('button', { name: 'Clear All' }));
+    expect(screen.getByRole('region', { name: 'Results shown here' })).toBeInTheDocument();
+  });
+});

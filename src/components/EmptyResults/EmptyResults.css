@@ -1,0 +1,15 @@
+.empty-results {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-200);
+  text-align: center;
+}
+
+.empty-results__title {
+  font: var(--text-2);
+}
+
+.empty-results__text {
+  color: var(--color-slate-300);
+}

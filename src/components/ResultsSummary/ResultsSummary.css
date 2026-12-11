@@ -1,0 +1,73 @@
+.results-summary {
+  display: grid;
+  align-content: start;
+  gap: var(--space-300);
+}
+
+.results-summary__intro {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.results-summary__title {
+  font: var(--text-2);
+}
+
+.results-summary__text {
+  color: var(--color-slate-300);
+}
+
+/* Dark box with the lime top edge; the 25% black sits on slate-900 */
+.results-summary__figures {
+  display: grid;
+  gap: var(--space-200);
+  margin: 0;
+
+  /* Figma draws the 4px top border inside the box's padding */
+  padding: calc(var(--space-300) - 4px) var(--space-200) var(--space-300);
+  border-top: 4px solid var(--color-lime);
+  border-radius: var(--radius-md);
+  background-color: #00000040;
+}
+
+.results-summary__figure {
+  display: grid;
+  gap: var(--space-100);
+  color: var(--color-slate-300);
+}
+
+/* 1px separator between monthly and total (decorative, no contrast need) */
+.results-summary__figure + .results-summary__figure {
+  padding-top: var(--space-200);
+  border-top: 1px solid #9abed540;
+}
+
+.results-summary__figure dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.results-summary__monthly {
+  color: var(--color-lime);
+  font: var(--text-1);
+}
+
+.results-summary__total {
+  color: var(--color-white);
+  font: var(--text-2);
+}
+
+@media (width >= 40em) {
+  .results-summary {
+    gap: var(--space-500);
+  }
+
+  .results-summary__figures {
+    gap: var(--space-400);
+    padding: calc(var(--space-400) - 4px) var(--space-400) var(--space-400);
+  }
+
+  .results-summary__figure + .results-summary__figure {
+    padding-top: var(--space-400);
+  }
+}

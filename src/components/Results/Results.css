@@ -1,0 +1,18 @@
+.results {
+  display: grid;
+  padding: var(--space-400) var(--space-300);
+  background-color: var(--color-slate-900);
+  color: var(--color-white);
+}
+
+@media (width >= 40em) {
+  .results {
+    padding: var(--space-500);
+  }
+}
+
+@media (width >= 60em) {
+  .results {
+    border-end-start-radius: 5rem;
+  }
+}

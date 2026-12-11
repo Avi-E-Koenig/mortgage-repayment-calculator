@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import CalculatorForm from './components/CalculatorForm/CalculatorForm';
+import Results from './components/Results/Results';
+import { calculateRepayments, type Repayments } from './mortgage';
 import {
   emptyForm,
   validate,
@@ -10,9 +12,10 @@ import {
 import './App.css';
 
 export default function App() {
-  // Small pieces of state: what's typed and what's wrong.
+  // Small pieces of state: what's typed, what's wrong, and the last result.
   const [values, setValues] = useState<FormValues>(emptyForm);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [result, setResult] = useState<Repayments | null>(null);
 
   // Errors show only after a submit; editing a field clears its own error.
   function handleChange(name: FieldName, value: string) {
@@ -21,14 +24,16 @@ export default function App() {
   }
 
   function handleCalculate(): FormErrors {
-    const { errors: newErrors } = validate(values);
+    const { errors: newErrors, mortgage } = validate(values);
     setErrors(newErrors);
+    setResult(mortgage ? calculateRepayments(mortgage) : null);
     return newErrors;
   }
 
   function handleClear() {
     setValues(emptyForm);
     setErrors({});
+    setResult(null);
   }
 
   return (
@@ -40,6 +45,7 @@ export default function App() {
         onCalculate={handleCalculate}
         onClear={handleClear}
       />
+      <Results result={result} />
     </main>
   );
 }

@@ -1,0 +1,27 @@
+/* The card: form and results side by side from 60em, stacked below */
+.calculator {
+  display: grid;
+  background-color: var(--color-white);
+  overflow: clip;
+}
+
+@media (width >= 40em) {
+  body {
+    display: grid;
+    place-items: center;
+    padding: var(--space-500);
+  }
+
+  .calculator {
+    width: 100%;
+    max-width: 63rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2rem 4rem #1330411a;
+  }
+}
+
+@media (width >= 60em) {
+  .calculator {
+    grid-template-columns: 1fr 1fr;
+  }
+}

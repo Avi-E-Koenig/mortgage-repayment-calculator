@@ -1,0 +1,82 @@
+.calculator-form {
+  display: grid;
+  align-content: start;
+  gap: var(--space-300);
+  padding: var(--space-400) var(--space-300);
+}
+
+.calculator-form__header {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-100);
+}
+
+.calculator-form__title {
+  color: var(--color-slate-900);
+  font: var(--text-2);
+}
+
+.calculator-form__clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-slate-700);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.calculator-form__clear:hover {
+  color: var(--color-slate-900);
+}
+
+.calculator-form__fields {
+  display: grid;
+  gap: var(--space-300);
+}
+
+.calculator-form__pair {
+  display: grid;
+  gap: var(--space-300);
+}
+
+.calculator-form__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-150);
+  min-height: 3.5rem;
+  padding: var(--space-200) var(--space-500);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lime);
+  color: var(--color-slate-900);
+  font: var(--text-3);
+  transition: background-color 0.2s ease;
+}
+
+/* The design's hover: lime under a 50% white layer */
+.calculator-form__submit:hover {
+  background-color: color-mix(in srgb, var(--color-lime), var(--color-white));
+}
+
+@media (width >= 40em) {
+  .calculator-form {
+    gap: var(--space-500);
+    padding: var(--space-500);
+  }
+
+  .calculator-form__header {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .calculator-form__pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calculator-form__submit {
+    justify-self: start;
+  }
+}

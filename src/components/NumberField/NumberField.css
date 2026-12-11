@@ -1,0 +1,83 @@
+.number-field {
+  display: grid;
+  gap: var(--space-150);
+  min-width: 0;
+}
+
+.number-field__label {
+  color: var(--color-slate-700);
+}
+
+.number-field__box {
+  display: flex;
+  min-height: 3rem;
+  border: 1px solid var(--color-slate-500);
+  border-radius: var(--radius-sm);
+  overflow: clip;
+  cursor: text;
+  transition: border-color 0.2s ease;
+}
+
+.number-field__box:hover {
+  border-color: var(--color-slate-900);
+}
+
+/* The box carries the focus state: lime as designed, plus the slate ring
+   because lime on white is only 1.49:1 */
+.number-field__box:focus-within {
+  border-color: var(--color-lime);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.number-field__affix {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-200);
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-700);
+  font: var(--text-3);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.number-field__box:focus-within .number-field__affix {
+  background-color: var(--color-lime);
+  color: var(--color-slate-900);
+}
+
+.number-field__input {
+  /* An input's intrinsic width (size=20) would push the box wider than its
+     column; width 0 + flex 1 lets the box decide */
+  flex: 1;
+  width: 0;
+  padding: 0 var(--space-200);
+  border: 0;
+  background: none;
+  color: var(--color-slate-900);
+  font: var(--text-3);
+}
+
+.number-field__input:focus-visible {
+  outline: none;
+}
+
+.number-field__error {
+  color: var(--color-red);
+  font: var(--text-5);
+}
+
+/* Red wins over hover and focus, so the field still reads as invalid
+   when the submit moves focus into it */
+.number-field--invalid .number-field__box,
+.number-field--invalid .number-field__box:hover,
+.number-field--invalid .number-field__box:focus-within {
+  border-color: var(--color-red);
+}
+
+.number-field--invalid .number-field__box .number-field__affix,
+.number-field--invalid .number-field__box:focus-within .number-field__affix {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}

@@ -1,0 +1,106 @@
+/* Design tokens (Figma variables) and page-wide base styles. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  /* Colours from the Figma file; every text pair passes WCAG AA as designed */
+  --color-lime: #d8db2f;
+  --color-lime-tint: #d8db2f26;
+  --color-red: #d73328;
+  --color-white: #fff;
+  --color-slate-100: #e4f4fd;
+  --color-slate-300: #9abed5;
+  --color-slate-500: #6b94a8;
+  --color-slate-700: #4e6e7e;
+  --color-slate-900: #133041;
+
+  --space-100: 0.5rem;
+  --space-150: 0.75rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-500: 2.5rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Text presets from the Figma file */
+  --text-1: 700 2.5rem / 1.25 'Plus Jakarta Sans', sans-serif;
+  --text-2: 700 1.5rem / 1.25 'Plus Jakarta Sans', sans-serif;
+  --text-3: 700 1.125rem / 1.25 'Plus Jakarta Sans', sans-serif;
+  --text-4: 500 1rem / 1.5 'Plus Jakarta Sans', sans-serif;
+  --text-5: 500 0.875rem / 1.5 'Plus Jakarta Sans', sans-serif;
+
+  /* The design's lime focus border is 1.49:1 on white: this ring adds 13.75:1 */
+  --focus-ring: 2px solid var(--color-slate-900);
+}
+
+@media (width >= 40em) {
+  :root {
+    --text-1: 700 3.5rem / 1.25 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-900);
+  font: var(--text-4);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

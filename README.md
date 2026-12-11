@@ -1,110 +1,187 @@
-# Frontend Mentor - Mortgage repayment calculator
+# Frontend Mentor - Mortgage repayment calculator solution
 
-![Design preview for the Mortgage repayment calculator coding challenge](./preview.jpg)
+This is a solution to the [Mortgage repayment calculator challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/mortgage-repayment-calculator-Galx1LXK73). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Component breakdown](#component-breakdown)
+  - [State and validation](#state-and-validation)
+  - [The maths](#the-maths)
+  - [How the CSS is organised](#how-the-css-is-organised)
+  - [Keyboard and screen reader behaviour](#keyboard-and-screen-reader-behaviour)
+  - [Where I changed the design](#where-i-changed-the-design)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+A mortgage calculator: enter the amount, term, interest rate and mortgage type, and see the monthly and total repayments. Built in React as the third project of Frontend Mentor's JavaScript frameworks and libraries path, the one about forms. The inputs are controlled, validation is my own pure function, and the maths is a separate, tested module.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this mortgage repayment calculator and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to: 
+Users should be able to:
 
 - Input mortgage information and see monthly repayment and total repayment amounts after submitting the form
 - See form validation messages if any field is incomplete
-- Complete the form only using their keyboard
+- Complete the form only using their keyboard (see [Keyboard and screen reader behaviour](#keyboard-and-screen-reader-behaviour))
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The calculator at 1440px: on the left a white form titled "Mortgage Calculator" with £300,000, 25 years, 5.25% and Repayment selected; on the right a dark navy panel headed "Your results" showing monthly repayments of £1,797.74 in large lime text and a total of £539,322.94](./screenshots/desktop.jpg)
 
-## Where to find everything
+<img src="./screenshots/mobile.jpg" alt="The form on a 375px phone after submitting it empty: every field has a red border, its £, years or % unit turns red, and 'This field is required' appears under each field and under the mortgage type options" width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Solution URL: [my solutions on Frontend Mentor](https://www.frontendmentor.io/profile/Avi-E-Koenig/solutions)
+- Repository URL: [github.com/Avi-E-Koenig/mortgage-repayment-calculator](https://github.com/Avi-E-Koenig/mortgage-repayment-calculator)
+- Live Site URL: [avi-e-koenig.github.io/mortgage-repayment-calculator](https://avi-e-koenig.github.io/mortgage-repayment-calculator/)
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+Colours, type presets, spacing and radii come from the Figma file's variables. The build was pixel-compared with the Figma frames at 375px, 768px and 1440px, in the empty, completed and error states.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Built with
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+- React 19 and TypeScript (strict), scaffolded with Vite's `react-ts` template
+- Controlled inputs and `useState` (no form or validation library)
+- Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties
+- `Intl.NumberFormat` for the pounds and the thousands separators
+- Vitest and Testing Library (23 tests: the maths, formatting, validation, and the form and results flows through the whole app)
+- oxlint, Stylelint (standard config) and Prettier
+- Plus Jakarta Sans, self-hosted as one variable font
+- GitHub Actions to build and deploy to GitHub Pages
 
-## Using AI coding assistants
+### Running it locally
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```bash
+npm ci
+npm run dev      # Vite dev server
+npm test         # Vitest
+npm run build    # tsc -b, then vite build into dist/
+```
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Component breakdown
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```text
+App                          <main>; owns values, errors and the result
+├─ CalculatorForm            title, Clear All, the fields, Calculate; moves focus on errors
+│  ├─ NumberField ×3         label, £ prefix or years/% suffix, input, error
+│  └─ MortgageTypeField      fieldset of two native radios, error
+└─ Results                   dark panel + the status line for screen readers
+   ├─ EmptyResults           illustration + "Results shown here"
+   └─ ResultsSummary         "Your results", monthly and total in a <dl>
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+- **`NumberField` is used three times** with different props (`affix="£" affixPosition="prefix"`, `"years"`/`"%"` as suffixes), so the field box, its states and its error markup exist once.
+- **Pure modules do the work:** [`src/mortgage.ts`](./src/mortgage.ts) (repayments), [`src/validation.ts`](./src/validation.ts) (form text → errors or a typed `Mortgage`) and [`src/format.ts`](./src/format.ts) (pounds, thousands). The components only render and forward events.
 
-## Building your project
+### State and validation
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+The path's forms article recommends starting with controlled inputs and your own validation before reaching for a library, and not shouting at the user. So:
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- **Three small pieces of state in `App`:** `values` (the text typed in each field, plus the chosen type), `errors` (one message per invalid field) and `result` (the last calculation, or `null`). Nothing derived is stored.
+- **Values stay strings** while the user types; `validate()` turns them into numbers only on submit. That keeps "300,000", a half-typed "5." or an empty field as what the user actually sees.
+- **No errors before the first submit**, and no validate-as-you-type. Calculate runs `validate()`; editing a field then removes only that field's error.
+- **Rules:** every field is required; amount and term must be above 0; the rate must be from 0 to 100 (0% is valid and splits the loan evenly); anything that isn't a number gets "Enter a number". The design only shows "This field is required", so the other messages follow its wording style.
+- **An invalid submit clears the old result**, so the panel never shows figures for values that are no longer on screen. Clear All resets values, errors and result.
 
-## Deploying your project
+### The maths
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+With the monthly rate `r = rate / 100 / 12` and `n = years × 12` months:
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- **Repayment:** `M = P·r(1+r)^n / ((1+r)^n − 1)`, total `M·n`. £300,000 over 25 years at 5.25% gives the design's £1,797.74 and £539,322.94, and a test pins both.
+- **Interest only:** each month pays the interest, `P·r` (£1,312.50 for the same loan). The loan itself is still owed at the end of the term, so the total is `P·r·n + P`.
+- **0%:** the formula divides by zero, so the loan is split evenly over the months.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### How the CSS is organised
 
-## Create a custom `README.md`
+- [`src/styles/global.css`](./src/styles/global.css): the `@font-face`, every design token, a small reset, the focus ring, `.visually-hidden` and reduced motion.
+- Each component imports its own stylesheet, named with BEM after the component (`.number-field__affix`, `.mortgage-type__option`, `.results-summary__monthly`).
+- Mobile first. At 40em (640px) the card gets its radius and page margin, the term and rate sit side by side and Clear All moves next to the title (Figma's tablet frame). At 60em (960px) the results move beside the form, with the 80px bottom-left curve.
+- **Field states are CSS only:** `:hover` and `:focus-within` on the box, and a `--invalid` modifier from React. The invalid rules also cover hover and focus, so a field still reads as invalid when the submit moves focus into it.
+- **The radios are native inputs** drawn with `appearance: none` and a `::before` dot; the option's border and tint come from `:has(:checked)`.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+### Keyboard and screen reader behaviour
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+- **Native controls only:** a real `<form>` (Enter in any field submits), text inputs with `inputMode="decimal"` for the phone keypad, and radios in a `<fieldset>` with a `<legend>`, so arrow keys move between Repayment and Interest Only.
+- **After a failed submit, focus goes to the first invalid field.** Its name, "invalid" and the message are read together, because the message is linked with `aria-describedby` and the field has `aria-invalid`. Errors aren't in a live region, so nothing interrupts the user while they fix them.
+- **The unit is part of each field's description** ("Mortgage Amount, £"), so screen reader users hear what the number means.
+- **New results are announced:** focus stays on the Calculate button, so a polite `role="status"` line (present from page load) reads out "Your monthly repayments: £1,797.74. Total you'll repay over the term: £539,322.94."
+- **Clear All is a `<button>`**, not a link: it does something on the page and goes nowhere.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### Where I changed the design
 
-## Submitting your solution
+Every text colour in the design passes WCAG AA. Two non-text states don't reach the 3:1 that WCAG 1.4.11 asks for, so I kept the design's colours and added to them:
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+| Element          | Design                             | Ratio  | Change                                            |
+| ---------------- | ---------------------------------- | ------ | ------------------------------------------------- |
+| Focus on a field | lime border on white               | 1.49:1 | lime kept, plus a 2px slate-900 outline (13.75:1) |
+| Checked radio    | lime ring and dot on the lime tint | 1.40:1 | lime ring kept, dot drawn in slate-900            |
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+The radio options get the same outline when focused.
 
-## Sharing your solution
+### Decisions the design left open
 
-There are multiple places you can share your solution:
+- **The amount shows thousands separators.** The design displays "300,000", which a `type="number"` input can't. The field is a text input; separators are added when you leave it, not while typing, so the caret never jumps.
+- **Interest-only total includes the loan** (see [The maths](#the-maths)): "Total you'll repay over the term" should include paying the loan back.
+- **Results are shown in pounds with pence**, like the design.
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### What tripped me up
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+**Leaving an empty field cleared its error.** The amount groups its thousands on blur by calling the same `onChange` as typing, and `onChange` removes that field's error. So after a failed submit, tabbing out of the still-empty amount made its error disappear. The blur handler now only updates the value when the grouping actually changes it, and a test (submit, Tab away, error still there) failed before the fix.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+**The years field was 23px wider than its column on phones.** An `<input>` has an intrinsic width (from `size="20"`), and a flex item's minimum size counts it, so the box grew past its grid column. `width: 0` with `flex: 1` lets the box decide the width.
 
-## Got feedback for us?
+**The figures sat 4px low.** Figma draws the results box's 4px lime top border inside its 32px padding, CSS adds it outside, so the top padding is `calc(32px - 4px)`.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+### What I learned
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+**Validation is easiest as a pure function from form text to either errors or a typed object.** The component code then has one `if`, and every rule is tested without rendering anything:
 
-**Have fun building!** 🚀
+```ts
+const { errors: newErrors, mortgage } = validate(values);
+setErrors(newErrors);
+setResult(mortgage ? calculateRepayments(mortgage) : null);
+```
+
+**Focus management on submit needs refs, but only in one place.** `App` owns the state; `CalculatorForm` owns the inputs' refs and the field order, so moving focus to the first invalid field stays out of `App`.
+
+### Checks
+
+- Pixel comparison with the Figma frames: completed 1.6% of pixels differ at 1440px, 2.9% at 768px, 5.4% at 375px; empty 1.3% / 2.7% / 4.9%; error state 1.7% (1440px). Most of what's left is text anti-aliasing and the slate dot in the checked radio.
+- axe-core (WCAG 2.2 A/AA): no violations at 375px and 1440px, in the empty, error and completed states.
+- A sweep in Chromium, Firefox and WebKit from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text: no overflow.
+- Keyboard only, in all three engines: submit the empty form with Enter, fix and re-submit (term 0, rate 101), pick the type with Space and the arrow keys, calculate, and Clear All, with a visible focus ring at every step.
+
+### Continued development
+
+- Try the same form with React Hook Form to compare how much code the library removes for four fields, and what it costs in bundle size.
+- Let the user choose a repayment period (monthly or weekly) and show an amortisation table, which would make the results panel a real component tree.
+- The next path project uses routing (REST Countries): I want to keep the same "pure modules + thin components" structure with data fetching.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose the component split, keeping state in `App` with `useState`, the interest-only total, and how to fix the two lime states. Claude imported the Figma file, read the values from it, and drafted the components, styles, tests and this README.
+- Scripted checks compared each state with the Figma frames, ran axe-core, swept screen sizes, zoom and text size in three browser engines, and ran the keyboard flow in Chromium, Firefox and WebKit.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)

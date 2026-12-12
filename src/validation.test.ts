@@ -35,6 +35,17 @@ describe('validate', () => {
     });
   });
 
+  it('rejects Infinity and a term under one month', () => {
+    expect(validate({ ...valid, amount: 'Infinity', rate: '-Infinity' }).errors).toEqual({
+      amount: 'Enter a number',
+      rate: 'Enter a number',
+    });
+    expect(validate({ ...valid, years: '0.01' }).errors).toEqual({
+      years: 'Enter a term of at least 1 month',
+    });
+    expect(validate({ ...valid, years: '0.05' }).mortgage?.years).toBe(0.05);
+  });
+
   it('accepts a 0% rate', () => {
     expect(validate({ ...valid, rate: '0' }).mortgage?.rate).toBe(0);
   });

@@ -23,7 +23,8 @@ type NumberRule = (value: number) => string | undefined;
 function checkNumber(text: string, rule: NumberRule): string | undefined {
   if (text.trim() === '') return REQUIRED;
   const value = Number(text.replaceAll(',', '').trim());
-  if (Number.isNaN(value)) return 'Enter a number';
+  // Number() also accepts "Infinity", which would break the maths
+  if (!Number.isFinite(value)) return 'Enter a number';
   return rule(value);
 }
 
@@ -35,7 +36,12 @@ export function validate(values: FormValues): { errors: FormErrors; mortgage?: M
   const errors: FormErrors = {};
 
   const amount = checkNumber(values.amount, (v) => (v > 0 ? undefined : 'Enter an amount above 0'));
-  const years = checkNumber(values.years, (v) => (v > 0 ? undefined : 'Enter a term above 0'));
+  const years = checkNumber(values.years, (v) => {
+    if (v <= 0) return 'Enter a term above 0';
+    // the maths rounds to whole months; 0 months would divide by zero
+    if (Math.round(v * 12) < 1) return 'Enter a term of at least 1 month';
+    return undefined;
+  });
   const rate = checkNumber(values.rate, (v) =>
     v >= 0 && v <= 100 ? undefined : 'Enter a rate from 0 to 100',
   );

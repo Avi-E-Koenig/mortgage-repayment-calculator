@@ -47,7 +47,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/solutions/mortgage-calculator-in-react-ts-controlled-inputs-own-validation-cTnxmImBjC)
 - Repository URL: [github.com/Avi-E-Koenig/mortgage-repayment-calculator](https://github.com/Avi-E-Koenig/mortgage-repayment-calculator)
 - Live Site URL: [avi-e-koenig.github.io/mortgage-repayment-calculator](https://avi-e-koenig.github.io/mortgage-repayment-calculator/)
 
@@ -97,7 +97,7 @@ The path's forms article recommends starting with controlled inputs and your own
 - **Three small pieces of state in `App`:** `values` (the text typed in each field, plus the chosen type), `errors` (one message per invalid field) and `result` (the last calculation, or `null`). Nothing derived is stored.
 - **Values stay strings** while the user types; `validate()` turns them into numbers only on submit. That keeps "300,000", a half-typed "5." or an empty field as what the user actually sees.
 - **No errors before the first submit**, and no validate-as-you-type. Calculate runs `validate()`; editing a field then removes only that field's error.
-- **Rules:** every field is required; amount and term must be above 0; the rate must be from 0 to 100 (0% is valid and splits the loan evenly); anything that isn't a number gets "Enter a number". The design only shows "This field is required", so the other messages follow its wording style.
+- **Rules:** every field is required; amount and term must be above 0 and the term at least 1 month (the maths works in whole months); the rate must be from 0 to 100 (0% is valid and splits the loan evenly); anything that isn't a finite number (including "Infinity", which `Number()` accepts) gets "Enter a number". The design only shows "This field is required", so the other messages follow its wording style.
 - **An invalid submit clears the old result**, so the panel never shows figures for values that are no longer on screen. Clear All resets values, errors and result.
 
 ### The maths
@@ -122,7 +122,7 @@ With the monthly rate `r = rate / 100 / 12` and `n = years × 12` months:
 - **After a failed submit, focus goes to the first invalid field.** Its name, "invalid" and the message are read together, because the message is linked with `aria-describedby` and the field has `aria-invalid`. Errors aren't in a live region, so nothing interrupts the user while they fix them.
 - **The unit is part of each field's description** ("Mortgage Amount, £"), so screen reader users hear what the number means.
 - **New results are announced:** focus stays on the Calculate button, so a polite `role="status"` line (present from page load) reads out "Your monthly repayments: £1,797.74. Total you'll repay over the term: £539,322.94."
-- **Clear All is a `<button>`**, not a link: it does something on the page and goes nowhere.
+- **Clear All is a `<button>`**, not a link: it does something on the page and goes nowhere. The same status line then says "Form cleared", so the vanished values and figures aren't a silent change; the message goes away once a field is edited.
 
 ### Where I changed the design
 

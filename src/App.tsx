@@ -16,17 +16,21 @@ export default function App() {
   const [values, setValues] = useState<FormValues>(emptyForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [result, setResult] = useState<Repayments | null>(null);
+  // Clear All removes everything silently, so the status line says so.
+  const [cleared, setCleared] = useState(false);
 
   // Errors show only after a submit; editing a field clears its own error.
   function handleChange(name: FieldName, value: string) {
     setValues((current) => ({ ...current, [name]: value }));
     setErrors(({ [name]: _cleared, ...rest }) => rest);
+    setCleared(false);
   }
 
   function handleCalculate(): FormErrors {
     const { errors: newErrors, mortgage } = validate(values);
     setErrors(newErrors);
     setResult(mortgage ? calculateRepayments(mortgage) : null);
+    setCleared(false);
     return newErrors;
   }
 
@@ -34,6 +38,7 @@ export default function App() {
     setValues(emptyForm);
     setErrors({});
     setResult(null);
+    setCleared(true);
   }
 
   return (
@@ -45,7 +50,7 @@ export default function App() {
         onCalculate={handleCalculate}
         onClear={handleClear}
       />
-      <Results result={result} />
+      <Results result={result} cleared={cleared} />
     </main>
   );
 }

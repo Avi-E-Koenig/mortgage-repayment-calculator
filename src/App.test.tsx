@@ -128,4 +128,16 @@ describe('the results panel', () => {
     await user.click(screen.getByRole('button', { name: 'Clear All' }));
     expect(screen.getByRole('region', { name: 'Results shown here' })).toBeInTheDocument();
   });
+
+  it('announces Clear All, and drops the message once the form is used again', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await fillDesignExample(user);
+    await user.click(calculate());
+    await user.click(screen.getByRole('button', { name: 'Clear All' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Form cleared');
+
+    await user.type(screen.getByLabelText('Mortgage Term'), '2');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
 });
